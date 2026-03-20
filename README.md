@@ -1,36 +1,205 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TikTok Web Interface Clone - Built with Next.js & Tailwind
 
-## Getting Started
+This project is a basic front-end recreation of TikTok’s web interface using Next.js and Tailwind CSS. It includes a sidebar navigation, video feed layout, multiple pages, and authentication forms with validation using React Hook Form.
 
-First, run the development server:
+# Project Structure
+tiktok-clone/
+├── src/
+│   ├── app/
+│   │   ├── explore/
+│   │   │   └── page.jsx
+│   │   ├── following/
+│   │   │   └── page.jsx
+│   │   ├── live/
+│   │   │   └── page.jsx
+│   │   ├── login/
+│   │   │   └── page.jsx
+│   │   ├── profile/
+│   │   │   └── page.jsx
+│   │   ├── signup/
+│   │   │   └── page.jsx
+│   │   ├── upload/
+│   │   │   └── page.jsx
+│   │   ├── layout.js
+│   │   └── page.js
+│   ├── components/
+│   │   ├── layout/
+│   │   │   └── MainLayout.jsx
+│   │   └── ui/
+│   │       ├── VideoCard.jsx
+│   │       └── VideoFeed.jsx
+│   ├── lib/
+│   └── globals.css
+├── .gitignore
+├── package.json
+└── README.md
+└── REFLECTION.md
 
-```bash
+# Getting Started
+## Step 1: Create the Next.js App
+Run the following command:
+npx create-next-app@latest
+
+# Selected Configuration
+TypeScript: No
+ESLint: Yes
+Tailwind CSS: Yes
+src/ directory: Yes
+App Router: Yes
+Import alias: No
+
+## Step 2: Clean the Default Files
+Simplified src/app/page.js by replacing it with a basic component.
+
+Updated globals.css to only include Tailwind setup:
+@import "tailwindcss";
+
+## Step 3: Organize Project Folders
+Created the following directories inside src/:
+
+mkdir -p src/components/layout
+mkdir -p src/components/ui
+mkdir -p src/lib
+mkdir -p src/app/profile
+mkdir -p src/app/upload
+
+## Step 4: Create Main Layout
+Built MainLayout.jsx inside components/layout.
+Added sidebar navigation and header.
+
+Included links such as:
+Home (For You)
+Following
+Explore
+Live
+Profile
+Upload
+
+## Step 5: Update Global Layout
+
+Modified src/app/layout.js to wrap all pages with MainLayout.
+Ensures the sidebar and layout remain consistent across pages.
+
+## Step 6: Add Basic Pages
+
+Created simple placeholder pages:
+Profile
+Upload
+Explore
+Following
+Live
+
+Each page currently displays a simple heading.
+
+## Step 7: Run the Project
+Start the development server:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open in browser:
+  http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+# Part 2: UI Layout & Main Interface
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Step 1: Install Icons
+npm install react-icons
 
-## Learn More
+## Step 2: Improve Layout Design
+Updated MainLayout.jsx to resemble TikTok’s web interface:
+Sidebar with navigation links
+Header with search and action buttons
+Sections like suggested users
 
-To learn more about Next.js, take a look at the following resources:
+## Step 3: Build Video Components
+Created two main components:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+VideoCard.jsx
+Displays a single video item
+Includes buttons for like, comment, and share
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+VideoFeed.jsx
+Renders multiple video cards
+Simulates a scrolling feed
 
-## Deploy on Vercel
+## Step 4: Connect Feed to Home Page
+Updated src/app/page.js to display VideoFeed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Step 5: Add More Pages
+Added additional routes:
+/following
+/explore
+/live
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Each page uses a similar structure.
+
+## Step 6: Enhance Profile & Upload Pages
+Improved layout and styling to match TikTok style.
+Added basic UI structure (no backend yet).
+
+# Part 3: Login & Signup Forms
+
+## Step 1: Install Form Library
+npm install react-hook-form
+
+Features Implemented
+Input validation
+Error messages
+Password confirmation check
+Loading state on submit
+Navigation between login and signup
+
+## Step 2: Create Login Page
+
+File:
+src/app/login/page.jsx
+Email and password fields
+Validation rules applied
+
+## Step 3: Create Signup Page
+
+File:
+src/app/signup/page.jsx
+
+Includes:
+Name
+Email
+Password
+Confirm Password
+Terms checkbox
+
+## Step 4: Update Navigation
+
+Updated MainLayout.jsx:
+Sidebar login button links to /login
+
+Header includes:
+Upload
+Profile
+Signup
+
+# Testing Checklist
+Feature	Status
+Page navigation works
+Sidebar and header display properly
+Video feed renders correctly
+UI interaction buttons visible
+Login validation works
+Signup password matching works
+Required fields validation
+Loading state on submit
+Navigation between auth pages
+
+# Resources
+Next.js. (n.d.). Next.js documentation. Retrieved March 16, 2026, from https://nextjs.org/docs 
+Tailwind CSS. (n.d.). Tailwind CSS documentation. Retrieved March 16, 2026, from 
+https://tailwindcss.com/docs 
+React Hook Form. (n.d.). React Hook Form documentation. Retrieved March 16, 2026, from 
+https://react-hook-form.com 
+MDN Web Docs. (n.d.). Regular expressions (JavaScript). Retrieved March 16, 2026, from 
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions 
+
+Run Locally
+npm install
+npm run dev
+
+Visit:
+http://localhost:3000
