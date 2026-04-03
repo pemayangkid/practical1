@@ -53,7 +53,9 @@ const createComment = (req, res) => {
     content,
     userId: parseInt(userId),
     videoId: parseInt(videoId),
-    createdAt: new Date().toISOString()
+    likes: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: null
   };
 
   datastore.comments.push(newComment);
@@ -107,10 +109,69 @@ const deleteComment = (req, res) => {
   res.status(204).end();
 };
 
+// POST like a comment
+const likeComment = (req, res) => {
+  const commentId = parseInt(req.params.id);
+  const { userId } = req.body;
+
+  if (!userId) {
+    return res.status(400).json({ error: "userId is required" });
+  }
+
+  const comment = datastore.comments.find(c => c.id === commentId);
+  const user = datastore.users.find(u => u.id === parseInt(userId));
+
+  if (!comment) {
+    return res.status(404).json({ error: "Comment not found" });
+  }
+
+  if (!user) {
+    return res.status(404).json({ error: "User not found" });
+  }
+
+  if (!comment.likes) comment.likes = [];
+
+  if (comment.likes.includes(parseInt(userId))) {
+    return res.status(409).json({ error: "Already liked" });
+  }
+
+  comment.likes.push(parseInt(userId));
+
+  res.status(201).json({ message: "Comment liked" });
+};
+
+// DELETE unlike a comment
+const unlikeComment = (req, res) => {
+  const commentId = parseInt(req.params.id);
+  const { userId } = req.body;
+
+  if (!userId) {
+    return res.status(400).json({ error: "userId is required" });
+  }
+
+  const comment = datastore.comments.find(c => c.id === commentId);
+
+  if (!comment || !comment.likes) {
+    return res.status(404).json({ error: "Comment not found" });
+  }
+
+  const index = comment.likes.indexOf(parseInt(userId));
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Like not found" });
+  }
+
+  comment.likes.splice(index, 1);
+
+  res.status(204).end();
+};
+
 module.exports = {
   getAllComments,
   getCommentById,
   createComment,
   updateComment,
   deleteComment,
+  likeComment,
+  unlikeComment
 };
